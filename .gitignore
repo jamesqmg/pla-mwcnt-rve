@@ -1,0 +1,10 @@
+cache/
+figures/out/*
+!figures/out/.gitkeep
+!figures/out/extra/
+figures/out/extra/*
+!figures/out/extra/.gitkeep
+__pycache__/
+*.pyc
+*.npz
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "seed": 2026,
+  "n": 39,
+  "voxel_fields_identical": true,
+  "e1_cube_images": 13.348265587302098,
+  "e1_slab": 13.348265587302075,
+  "rel_diff": 1.7300104467632678e-15,
+  "e1_cube_no_images": 13.291608735930087,
+  "seam_offset_gpa": 0.056656851372011374,
+  "vf_cube_images": 0.07153062256612552,
+  "vf_slab": 0.07153062256612552,
+  "vf_cube_no_images": 0.0714357962878673,
+  "passes": true
+}

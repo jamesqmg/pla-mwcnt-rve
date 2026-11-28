@@ -1,0 +1,164 @@
+{
+  "per_width": {
+    "w39": {
+      "n_xy": 39,
+      "N_fibres": 10,
+      "width_d": 12.0,
+      "n_cells": 30,
+      "n_failed": 0,
+      "all_converged": true,
+      "vf_mean": 0.07165031440179369,
+      "e1_mean": 13.980397250569489,
+      "e1_sd": 0.7799989215846014,
+      "e1_se": 0.1424076680605298,
+      "sd_sqrtN": 2.4665731646824125
+    },
+    "w53": {
+      "n_xy": 53,
+      "N_fibres": 18,
+      "width_d": 16.30769230769231,
+      "n_cells": 20,
+      "n_failed": 0,
+      "all_converged": true,
+      "vf_mean": 0.06986814360434865,
+      "e1_mean": 13.600772959681384,
+      "e1_sd": 0.3730313134262673,
+      "e1_se": 0.08341233745571636,
+      "sd_sqrtN": 1.5826378279118278
+    },
+    "w78": {
+      "n_xy": 78,
+      "N_fibres": 39,
+      "width_d": 24.0,
+      "n_cells": 16,
+      "n_failed": 0,
+      "all_converged": true,
+      "vf_mean": 0.0698738296856825,
+      "e1_mean": 13.621631262815775,
+      "e1_sd": 0.27239858495314556,
+      "e1_se": 0.06809964623828639,
+      "sd_sqrtN": 1.7011286177989502
+    },
+    "w103": {
+      "n_xy": 103,
+      "N_fibres": 68,
+      "width_d": 31.692307692307693,
+      "n_cells": 12,
+      "n_failed": 0,
+      "all_converged": true,
+      "vf_mean": 0.06986319972640549,
+      "e1_mean": 13.589991915306776,
+      "e1_sd": 0.17301703240866023,
+      "e1_se": 0.0499457151177651,
+      "sd_sqrtN": 1.4267349993036402
+    }
+  },
+  "mu_inf": {
+    "rule": "pooled mean of widths 78 and 103 (differ by < 2 SE)",
+    "diff_78_minus_103": 0.03163934750899955,
+    "se_diff": 0.08445197615452645,
+    "z": 0.3746430687555172,
+    "mu_inf": 13.608071542454779
+  },
+  "delta": {
+    "delta_GPa": 0.12972949105103915,
+    "se_delta": 0.14929517468254586,
+    "ci90": [
+      -0.0949765825038753,
+      0.3930562521629683
+    ],
+    "ci95": [
+      -0.1300786927980383,
+      0.4472482496889533
+    ],
+    "verdict": "ADEQUATE: 90% interval inside +-0.5 GPa",
+    "overturns_12d_adequate": false,
+    "mu39_adjusted": 13.737801033505818,
+    "dvf_39": -0.0016503144017936816,
+    "power_note": "adequacy can be shown only if |delta| is below about 1.645*SE - 0.5 margin"
+  },
+  "scatter": {
+    "slope_log_sd_vs_logN": -0.7335270623797453,
+    "ci95": [
+      -1.0908914815305355,
+      -0.28940590025918345
+    ],
+    "consistent_with_minus_half": true,
+    "sd_sqrtN": {
+      "w39": 2.4665731646824125,
+      "w53": 1.5826378279118278,
+      "w78": 1.7011286177989502,
+      "w103": 1.4267349993036402
+    },
+    "cells_of_12d_for_2pct_at_95pct_on_the_mean": 29.89517719323934,
+    "single_12d_cell_rel_halfwidth_95pct": 0.10935296464794972,
+    "n_cells": [
+      30,
+      20,
+      16,
+      12
+    ]
+  },
+  "bridge_paired_2026_2049": {
+    "n_pairs": 24,
+    "mean_diff_GPa": 0.1719966058911849,
+    "sd_diff": 0.21226212513888218,
+    "ci95": [
+      0.08891948346439234,
+      0.2541122237872558
+    ],
+    "frozen_cube_mean_GPa": 13.776780960613157,
+    "slab39_mean_GPa": 13.94877756650434,
+    "rel_diff_pct": 1.2484527872143067,
+    "note": "seam tiling plus voxel-edge offset (slab edge 4/13 d = 0.3077, frozen cube n = 40 edge 0.3); not Vf-adjusted"
+  },
+  "tail": {
+    "12d": {
+      "mesh_fine": 56,
+      "bulk_seeds": [
+        2044,
+        2032
+      ],
+      "bulk_min_gap_d": {
+        "2044": 0.014255364982490581,
+        "2032": 0.23345637654259432
+      },
+      "stiff": {
+        "2030": {
+          "excess_fine": 0.13776002479176186,
+          "excess_coarse": 0.2704256336186308,
+          "rho": 0.5094192549292079,
+          "min_gap_d": 0.10337552838065278,
+          "reading": "artefact dominated"
+        },
+        "2040": {
+          "excess_fine": 0.12739799353819792,
+          "excess_coarse": 0.1961524802054917,
+          "rho": 0.6494844898455234,
+          "min_gap_d": 0.05822620887439833,
+          "reading": "artefact dominated"
+        }
+      }
+    },
+    "8d": {
+      "mesh_fine": 40,
+      "bulk_seeds": [
+        3000
+      ],
+      "bulk_min_gap_d": {
+        "3000": 0.8288953792701874
+      },
+      "stiff": {
+        "3007": {
+          "excess_fine": 0.041280278662008785,
+          "excess_coarse": 0.1314962740060608,
+          "rho": 0.3139273639046696,
+          "min_gap_d": 0.1306345878614188,
+          "reading": "artefact dominated"
+        }
+      }
+    }
+  },
+  "preregistration": "docs/slab-analysis-plan.md, section 'Slab study: analysis fixed before the runs'",
+  "complete": true
+}

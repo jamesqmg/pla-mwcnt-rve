@@ -1,0 +1,7 @@
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+scikit-fem>=12.0
+pyvista>=0.44
+ase>=3.23
+pillow>=10.0
