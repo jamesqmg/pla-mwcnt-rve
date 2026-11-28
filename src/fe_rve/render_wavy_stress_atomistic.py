@@ -172,7 +172,7 @@ def main(paper: bool = False, scalar_bar: bool = True, out: Path | None = None) 
 
     if out is None:
         out = (OUT_DIR / "F06-stress-field.png" if paper
-               else OUT_DIR / "not-in-paper" / "fig-wavy-stress-atomistic.png")
+               else OUT_DIR / "extra" / "fig-wavy-stress-atomistic.png")
     p.screenshot(str(out))
     p.close()
     print("Wrote:", out)

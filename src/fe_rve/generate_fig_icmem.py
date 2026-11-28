@@ -149,5 +149,4 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     verification()
     solvers()
-    stress_pair()
-    cell_size()
+    cell_size()  # Fig. 5: paper_fig06_stress_field (a); panel (b) is a morphoGen render, not redistributed

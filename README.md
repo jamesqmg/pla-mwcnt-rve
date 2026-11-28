@@ -18,6 +18,7 @@ from those result files.
 | `src/fe_rve/paper_fig*.py`, `generate_fig_*.py` | Figure scripts. They read `results/` only and never solve. |
 | `results/rve_*.json` | Every number in the paper, as written by the runs. |
 | `docs/slab-analysis-plan.md` | The analysis of the cell-size study, fixed before those runs. |
+| `src/tests/` | Tests of the solver, geometry, mesh and closed forms. |
 | `figures/style.py` | Shared plot style. |
 
 ## Figures in the paper
@@ -47,6 +48,8 @@ pip install -r requirements.txt
 PYTHONPATH=. python -m src.fe_rve.paper_fig08_ensemble        # a figure, from results/ (seconds)
 PYTHONPATH=. python -m src.fe_rve.spike_fft_rigor             # a production run (minutes to hours)
 ```
+
+Tests (165, about seven minutes): `PYTHONPATH=. python -m pytest -q src/tests`
 
 Figures are written to `figures/out/`; caches to `cache/`. Both are created on first use and are
 not tracked.

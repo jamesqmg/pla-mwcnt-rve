@@ -463,6 +463,7 @@ def save_figure(
         formats:  Tuple of extension strings to write.
     """
     fig.tight_layout(pad=pad)
+    out_base.parent.mkdir(parents=True, exist_ok=True)
     for ext in formats:
         out = out_base.with_suffix(f".{ext}")
         fig.savefig(out)

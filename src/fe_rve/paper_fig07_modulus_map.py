@@ -134,7 +134,7 @@ def _draw_paper(vfs: np.ndarray, ws: np.ndarray, ret: np.ndarray, e_tube: np.nda
     ax_t.set_ylabel(r"effective tube modulus $E_t$ (GPa)")
     label_panel(ax_r, "a", title="Retention")
     label_panel(ax_t, "b", title="Tube modulus, matrix removed")
-    save_figure(fig, OUT_DIR / "not-in-paper" / "fig-modulus-map-two-panel", formats=("png", "pdf"))
+    save_figure(fig, OUT_DIR / "extra" / "fig-modulus-map-two-panel", formats=("png", "pdf"))
 
 
 def _draw_four_panel(vfs: np.ndarray, ws: np.ndarray, e1: np.ndarray, ret: np.ndarray,
