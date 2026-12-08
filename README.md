@@ -1,8 +1,8 @@
 # pla-mwcnt-rve
 
-Code and results for *Axial Stiffness of Idealised Wavy-Nanotube Cells for PLA/MWCNT: FFT Homogenisation
-Across Waviness Amplitude, Wavelength and Spread* (ICMEM 2027). Release `icmem2027-v1.0` is the version the
-paper cites.
+Code and results for *Fast Fourier Transform (FFT)-Based Homogenisation of Idealised Wavy-Nanotube Cells for
+Polylactic Acid/Multi-Walled Carbon Nanotube (PLA/MWCNT) Composite Axial Stiffness* (ICMEM 2027). Release
+`icmem2027-v1.0` is the version the paper cites.
 
 Periodic cells of aligned, sinusoidal, solid nanotubes in PLA are voxelised and homogenised with an
 FFT (Moulinec–Suquet) solver. The repository holds the solver, the scripts that ran every solve
