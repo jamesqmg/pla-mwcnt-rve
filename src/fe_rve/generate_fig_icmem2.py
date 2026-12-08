@@ -153,15 +153,20 @@ def waviness() -> None:
         path.unlink()
 
 
+AFFECTED = {(100, 0.1)}   # the results record 10.7: that cell's tubes interpenetrate; withdrawn, not plotted
+
+
 def wavelength() -> None:
-    one = [(int(r[0]), float(r[1]), float(r[3])) for r in table("10.15", 4)]  # lambda/d, w, retention
+    one = [(int(r[0]), float(r[1]), float(r[3])) for r in table("10.15", 4)  # lambda/d, w, retention
+           if (int(r[0]), float(r[1])) not in AFFECTED]
     fig, ax = plt.subplots(figsize=(PRINT_W * 0.8, 1.75))
     for w, colour, marker in ((0.1, C["cat_blue"], "s"), (0.2, C["cat_black"], "o")):
         cells = [(lod, ret) for lod, value, ret in one if value == w]
         lods = sorted({lod for lod, _ in cells})
-        ax.plot(lods, [float(r[4]) for r in table("10.7") if float(r[1]) == w], color=colour, lw=0.9)
+        means = [r for r in table("10.7") if float(r[1]) == w and (int(r[0]), w) not in AFFECTED]
+        ax.plot(lods, [float(r[4]) for r in means], color=colour, lw=0.9)
         ax.plot(*zip(*cells), marker, color=colour, ls="none", ms=4, label=f"$w = {w:g}$, one-wavelength cells")
-        assert len(lods) == len([r for r in table("10.7") if float(r[1]) == w])
+        assert lods == [int(r[0]) for r in means]
     for r in table("10.5"):
         ax.plot(float(r[1]), float(r[3]), "^", color=C["cat_black"], ms=5,
                 mfc="white" if r[4] == "yes" else C["rule"])

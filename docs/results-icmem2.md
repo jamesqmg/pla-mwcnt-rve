@@ -117,6 +117,20 @@ Against Bradshaw et al. (solid curve, corrected values; lambda/d = 100, Vf 0.10,
 contrast 331, one cell at one grid): w = 0.1: theirs 0.37, ours 0.37 at lambda/d = 100. w = 0.2: theirs 0.10, ours 0.12 at
 lambda/d = 50 (no cell at 100). Agreement in size, not a point-for-point match.
 
+**AFFECTED, 8 Dec 2026: the lambda/d = 100 cell (onewave__l100_w0.1_s2026; E1 27.29, retention 0.368) has tubes that
+interpenetrate.** The generator tests overlap against the nearest periodic image only; a full check (all images to +-4
+cells, geometry only, no solve) finds two tubes with centrelines 0.16 d apart (contact below 1 d; nearest-image test
+1.107 d). With amplitude 10 d in a 12 d cell, contacts two cells away are possible and the generator never looks there.
+Do not quote the row, its retention or the Bradshaw agreement at w = 0.1 above. Every other cell of 10.7 is clear or
+cannot hide a contact: amplitude below 5.5 d, or checked in full (lambda/d 50 at w = 0.2, both seeds: 1.032 and 1.045 d;
+lambda/d 50 at w = 0.1, 25 and 12: min 1.007 d). Geometry check, run outside this repository.
+
+**Full periodic-image overlap check (8 Dec; geometry only, no solve).** 29 cells checked against every image to +-4
+cells: the one-wavelength cells at lambda/d 25, 50 and 100, and the 24 spread cells at CoV 0.6 (amplitudes up to 6.85 d).
+One contact, the lambda/d = 100 cell above (withdrawn); **28 clear, closest pair 1.005 d** (spread cell, seed 5021).
+Cells with amplitude below 5.5 d cannot touch beyond the nearest image in a 12 d cell (two cells away the centres are
+at least 12 d apart along that axis, less 2a), so the generator's nearest-image test is complete for every other cell.
+
 ### 10.8 Cut-voxel mixing (B3; baseline cell, seed 2026)
 
 | n | Voigt (the rule used) E1 | Reuss E1 | Voigt E2 | Reuss E2 |
@@ -459,6 +473,8 @@ The figure scripts read their plotted values from here. No new solve; arithmetic
 | 25 | 0.2 | 2027 | 0.096 |
 | 50 | 0.2 | 2026 | 0.123 |
 | 50 | 0.2 | 2027 | 0.121 |
+
+The lambda/d = 100, w = 0.1 row of this table is **AFFECTED** (interpenetrating tubes; see the note under 10.7). Not plotted.
 
 **Mesh series, retention by voxels a side (cells of 10.11):**
 
