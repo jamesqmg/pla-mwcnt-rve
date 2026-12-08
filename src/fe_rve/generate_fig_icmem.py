@@ -4,8 +4,9 @@ verification: F02 with R^2 and the largest deviation beside each model name, nam
 colours (adviser review, 2026-11-27). R^2 = 1 - SS_res/SS_tot with each closed form predicting the
 four FFT points.
 solvers: the three-solver mesh check, labelled for double-blind review (no "our").
-cell_size: the slab RVE-size study and the stiff-tail check (generate_fig_slab_check), panels titled.
-stress_pair: F06 (this work) beside morphoGen's hexahedral voxel FFT field on the baseline cell.
+The cell-size figure (F08-cell-size) and the stress pair (F05-stress-pair) are drawn at print size by
+generate_fig_icmem2, which owns those files.
+geometry: F01 with "spread by source" for "ranked spread", since the paper does not rank the sources.
 
 Run:  PYTHONPATH=. python -m src.fe_rve.generate_fig_icmem
 Output: figures/out/
@@ -20,7 +21,6 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 from figures.style import C, PAGE_FULL_W, PEJ_STYLE, apply_style, fs, label_panel, save_figure
-from src.fe_rve.generate_fig_slab_check import main as slab_figure
 from src.fe_rve.generate_fig_solver_check import DOMAIN, EXPECTED, FROZEN_E1, FROZEN_HALF, fit, law, load
 from src.fe_rve.paper_fig02_verification import AR, E_F, E_M, MODELS, NU_F, NU_M, RIGOR
 from src.uq.micromechanics import halpin_tsai_modulus
@@ -28,7 +28,17 @@ from src.uq.mori_tanaka import mori_tanaka_modulus_aligned
 
 ROOT = Path(__file__).parents[2]
 OUT = ROOT / "figures" / "out"
-FIGS = ROOT / "figures" / "out"
+
+
+def geometry() -> None:
+    """F01 redrawn with one label changed. The PEJ figure keeps its own file."""
+    from src.fe_rve import paper_fig01_geometry as f01  # pulls in pyvista, so only when needed
+
+    f01.FLOW_STAGES = tuple(
+        (head, tuple("spread by source" if t == "ranked spread" else t for t in lines), fill, edge)
+        for head, lines, fill, edge in f01.FLOW_STAGES)
+    f01.OUT_DIR = OUT
+    f01.main()
 
 
 def colour_legend(legend: plt.Legend) -> None:
@@ -38,6 +48,13 @@ def colour_legend(legend: plt.Legend) -> None:
 
 
 def verification() -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(PAGE_FULL_W, 2.7), gridspec_kw={"wspace": 0.32})
+    draw_verification(ax1, ax2)
+    save_figure(fig, OUT / "F02-verification", formats=("png", "pdf"))
+
+
+def draw_verification(ax1: plt.Axes, ax2: plt.Axes) -> None:
+    """The two straight-tube panels, also drawn at the top of the merged cell figure."""
     sweep = json.loads(RIGOR.read_text())["vf_sweep"]
     rows = [sweep[k] for k in sorted(sweep, key=float)]
     vf_pts = np.array([r["vf"] for r in rows])
@@ -49,7 +66,6 @@ def verification() -> None:
         "halpin_tsai": halpin_tsai_modulus(E_F, E_M, vf, AR),
     }
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(PAGE_FULL_W, 2.7), gridspec_kw={"wspace": 0.32})
     for label, key, ls, marker, colour in MODELS:
         pred = np.array([r[key] for r in rows])
         r2 = 1 - np.sum((e1 - pred) ** 2) / np.sum((e1 - e1.mean()) ** 2)
@@ -71,7 +87,6 @@ def verification() -> None:
     ax2.set_ylabel(r"deviation of FFT-RVE (%)")
     colour_legend(ax2.legend(loc="center right", frameon=False, fontsize=fs("legend")))
     label_panel(ax2, "b", title="Deviation from each")
-    save_figure(fig, OUT / "F02-verification", formats=("png", "pdf"))
 
 
 def solvers() -> None:
@@ -109,44 +124,10 @@ def solvers() -> None:
     save_figure(fig, OUT / "F03-solver-check", formats=("png", "pdf"))
 
 
-def cell_size() -> None:
-    slab_figure(out=OUT / "F08-cell-size", count_label="tubes across the slab",
-                titles=("Cell size", "Scatter between cells", "Stiffest cells, finer grid"), height=2.3)
-
-
-def stress_pair() -> None:
-    panels = (
-        (FIGS / "F06-stress-field.png", "(a) Spectral solver, this work"),
-        (FIGS / "not-in-paper" / "fig-morphogen-stress-surface.png", "(b) Hexahedral voxel FFT, morphoGen"),
-    )
-    images = [_trim(plt.imread(path)) for path, _ in panels]
-    aspects = [im.shape[1] / im.shape[0] for im in images]
-    gap, title_h = 0.25, 0.22  # inches
-    height = (PAGE_FULL_W - gap) / sum(aspects)  # equal heights across the full text width
-    fig = plt.figure(figsize=(PAGE_FULL_W, height + title_h))
-    left = 0.0
-    for im, aspect, (_, title) in zip(images, aspects, panels):
-        width = aspect * height
-        ax = fig.add_axes((left / PAGE_FULL_W, 0, width / PAGE_FULL_W, height / (height + title_h)))
-        ax.imshow(im)
-        ax.set_axis_off()
-        ax.set_title(title, loc="left", fontsize=fs("annotation"), fontweight="bold")
-        left += width + gap
-    fig.savefig(OUT / "F05-stress-pair.png")
-    plt.close(fig)
-
-
-def _trim(img: np.ndarray, margin: int = 12) -> np.ndarray:
-    """Cut the white border around a render so both panels can be set at equal height."""
-    ink = (img[..., :3] < 0.97).any(axis=2)
-    rows, cols = np.where(ink.any(axis=1))[0], np.where(ink.any(axis=0))[0]
-    return img[max(rows[0] - margin, 0): rows[-1] + margin, max(cols[0] - margin, 0): cols[-1] + margin]
-
-
 if __name__ == "__main__":
     apply_style(**PEJ_STYLE)
     plt.rcParams["savefig.dpi"] = 400  # F03 is placed wider than drawn; keeps it >= 300 dpi (TTP)
     OUT.mkdir(parents=True, exist_ok=True)
+    geometry()
     verification()
     solvers()
-    cell_size()  # Fig. 5: paper_fig06_stress_field (a); panel (b) is a morphoGen render, not redistributed
